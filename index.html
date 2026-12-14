@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Commissions &amp; Portfolio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge" id="slot-badge">Slots Open</span>
+        <h1 id="site-title">Yumejoshi &amp; Fanfic Writing Commissions</h1>
+        <p class="subtitle" id="site-subtitle">
+          Custom OC x Canon, self-ship, yumelore bibles, angst, fluff &amp; AUs of any length.
+        </p>
+      </div>
+
+      <div class="currency-box" aria-label="Currency selector">
+        <span class="currency-label">Currency:</span>
+        <button type="button" class="currency-btn active" data-currency="USD">USD ($)</button>
+        <button type="button" class="currency-btn" data-currency="BRL">BRL (R$)</button>
+        <p class="currency-note" id="currency-note"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Pricing Tiers -->
+    <section id="pricing" class="panel">
+      <div class="section-head">
+        <h2>Commission Tiers</h2>
+        <p>Flat-rate ranges for standard lengths plus flexible rates for sprawling lore pieces.</p>
+      </div>
+      <div id="tiers-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- Add-Ons & Modifiers -->
+    <section id="addons" class="panel">
+      <div class="section-head">
+        <h2>Add-Ons &amp; Modifiers</h2>
+        <p>Tailored to yume &amp; lore-heavy commissions so extra prep and complexity are fairly valued.</p>
+      </div>
+      <div id="addons-grid" class="addons-grid"></div>
+    </section>
+
+    <!-- Interactive Quote Estimator -->
+    <section id="estimator" class="panel">
+      <div class="section-head">
+        <h2>Quote Estimator</h2>
+        <p>Plug in an estimated word count and add-ons to get a ballpark quote.</p>
+      </div>
+
+      <div class="estimator-layout">
+        <form id="quote-form" class="estimator-controls">
+          <label class="field">
+            <span>Estimated Word Count</span>
+            <input type="number" id="word-count" min="250" max="50000" step="250" value="2500" />
+          </label>
+
+          <label class="field">
+            <span>Base Rate per 1,000 Words</span>
+            <input type="number" id="base-rate" min="5" max="200" step="1" value="18" />
+          </label>
+
+          <fieldset class="checkbox-group">
+            <legend>Modifiers</legend>
+            <label class="check-item">
+              <input type="checkbox" id="mod-lore" data-pct="20" />
+              <span>Heavy Lore / OC Research (+20%)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="mod-complex" data-pct="25" />
+              <span>Complex Themes / Spice (+25%)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="mod-rush" data-pct="30" />
+              <span>Rush Deadline (+30%)</span>
+            </label>
+            <label class="field inline-field">
+              <span>Extra Main Characters (+10% each)</span>
+              <input type="number" id="extra-chars" min="0" max="10" step="1" value="0" />
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="estimator-result" aria-live="polite">
+          <h3>Estimated Ballpark</h3>
+          <div class="result-row">
+            <span>Base Writing Price</span>
+            <strong id="est-base">$0.00</strong>
+          </div>
+          <div class="result-row">
+            <span>Add-Ons Total</span>
+            <strong id="est-addons">$0.00</strong>
+          </div>
+          <div class="result-row total-row">
+            <span>Estimated Total</span>
+            <strong id="est-total">$0.00</strong>
+          </div>
+          <p class="result-split" id="est-payment-split"></p>
+          <p class="disclaimer">
+            Final quotes are confirmed after reviewing your prompt, lore doc, and timeline.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="panel">
+      <div class="section-head">
+        <h2>Writing Samples</h2>
+        <p>Filter by style or open a sample to read a longer excerpt.</p>
+      </div>
+
+      <div id="portfolio-filters" class="filter-bar" role="tablist" aria-label="Sample categories"></div>
+      <div id="portfolio-grid" class="portfolio-grid"></div>
+    </section>
+
+    <!-- Terms of Service & Contact -->
+    <section id="tos" class="panel">
+      <div class="section-head">
+        <h2>Terms of Service &amp; Booking</h2>
+        <p>Clear ground rules so every commission goes smoothly from pitch to delivery.</p>
+      </div>
+      <div id="tos-grid" class="tos-grid"></div>
+      <div id="contact-box" class="contact-box"></div>
+    </section>
+  </main>
+
+  <!-- Sample Reader Modal -->
+  <div id="sample-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close sample reader">&times;</button>
+      <span class="modal-tag" id="modal-tag"></span>
+      <h3 id="modal-title"></h3>
+      <p class="modal-meta" id="modal-meta"></p>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-text">Built for yumejoshi &amp; fanfic commissions.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/estimator.js"></script>
+  <script src="js/portfolio.js"></script>
+</body>
+</html>
