@@ -164,22 +164,38 @@
   <script src="js/estimator.js"></script>
   <script src="js/portfolio.js"></script>
   <!-- mini player -->
+ <!-- Floating Frutiger Aero Mini-Player -->
   <aside class="aero-player" aria-label="Frutiger Aero Music Player">
     <button type="button" class="aero-player-toggle" id="player-toggle">
       ♪ Aero Radio <span id="player-arrow">▾</span>
     </button>
     <div class="aero-player-body" id="player-body">
-      <p class="aero-player-label">Now Playing: Essie Vibes</p>
-      <iframe
-        width="250"
-        height="140"
-        src="https://www.youtube.com/watch?v=Cz2YCRmDOFk&t=913s"
-        title="Frutiger Aero Playlist"
-        frameborder="0"
-        allow="autoplay; encrypted-media"
-        allowfullscreen>
-      </iframe>
-      <small class="aero-player-hint"></small>
+      <p class="aero-player-label" id="aero-now-playing">Now Playing: Aquatic Ambience</p>
+      <audio id="aero-audio" controls preload="metadata" src="audio/aquatic-ambience.mp3"></audio>
+
+      <div class="aero-nav-row">
+        <button type="button" class="aero-nav-btn" id="aero-prev">⏮ Prev</button>
+        <button type="button" class="aero-nav-btn" id="aero-next">Next ⏭</button>
+      </div>
+
+      <ul class="aero-tracklist" id="aero-tracklist">
+        <li><button type="button" class="aero-track active" data-src="audio/aquatic-ambience.mp3" data-title="Aquatic Ambience">▶ Aquatic Ambience</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/chillwave.mp3" data-title="Chillwave">▶ Chillwave</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/dreamwave.mp3" data-title="Dreamwave">▶ Dreamwave</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/dreamy-glass-aerowave.mp3" data-title="Dreamy Glass Aerowave">▶ Dreamy Glass Aerowave</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/drift-away.mp3" data-title="Drift Away">▶ Drift Away</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/future-office.mp3" data-title="Future Office">▶ Future Office</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/glass-bubbles.mp3" data-title="Glass Bubbles">▶ Glass Bubbles</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/green-horizon.mp3" data-title="Green Horizon">▶ Green Horizon</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/ocean-bubbles.mp3" data-title="Ocean Bubbles">▶ Ocean Bubbles</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/petal.mp3" data-title="Petal">▶ Petal</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/water-gloss.mp3" data-title="Water Gloss">▶ Water Gloss</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/white-space.mp3" data-title="White Space">▶ White Space</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/aero-sport.mp3" data-title="Aero Sport">▶ Aero Sport</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/angelic.mp3" data-title="Angelic">▶ Angelic</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/frutiger-aero.mp3" data-title="Frutiger Aero">▶ Frutiger Aero</button></li>
+        <li><button type="button" class="aero-track" data-src="audio/technozen.mp3" data-title="Technozen">▶ Technozen</button></li>
+      </ul>
     </div>
   </aside>
 
@@ -187,10 +203,37 @@
     const playerToggle = document.getElementById("player-toggle");
     const playerBody = document.getElementById("player-body");
     const playerArrow = document.getElementById("player-arrow");
+    const audioEl = document.getElementById("aero-audio");
+    const nowPlaying = document.getElementById("aero-now-playing");
+    const tracks = Array.from(document.querySelectorAll(".aero-track"));
+    const prevBtn = document.getElementById("aero-prev");
+    const nextBtn = document.getElementById("aero-next");
+
+    let currentIndex = 0;
+
+    function loadTrack(index, autoplay = true) {
+      currentIndex = (index + tracks.length) % tracks.length;
+      const btn = tracks[currentIndex];
+      tracks.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      audioEl.src = btn.dataset.src;
+      nowPlaying.textContent = "Now Playing: " + btn.dataset.title;
+      btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (autoplay) {
+        audioEl.play().catch(() => {});
+      }
+    }
+
     playerToggle.addEventListener("click", () => {
       const collapsed = playerBody.classList.toggle("collapsed");
       playerArrow.textContent = collapsed ? "▸" : "▾";
     });
+
+    tracks.forEach((btn, idx) => {
+      btn.addEventListener("click", () => loadTrack(idx, true));
+    });
+
+    prevBtn.addEventListener("click", () => loadTrack(currentIndex - 1, true));
+    nextBtn.addEventListener("click", () => loadTrack(currentIndex + 1, true));
+    audioEl.addEventListener("ended", () => loadTrack(currentIndex + 1, true));
   </script>
-</body>
-</html>
