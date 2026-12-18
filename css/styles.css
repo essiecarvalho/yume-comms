@@ -1,13 +1,18 @@
 :root {
-  --bg: #140f17;
-  --surface: #1f1724;
-  --surface-2: #291e30;
-  --text: #f5eef8;
-  --muted: #c2b3cb;
-  --accent: #e07aa5;
-  --accent-strong: #f29bc0;
-  --border: rgba(245, 238, 248, 0.12);
-  --radius: 14px;
+  /* Baby Blue & Sea / Frutiger Aero Palette */
+  --bg-top: #d8f4ff;
+  --bg-mid: #9ce0fa;
+  --bg-bottom: #3ea8d8;
+  --surface: rgba(255, 255, 255, 0.56);
+  --surface-2: rgba(255, 255, 255, 0.72);
+  --text: #0b3954;
+  --muted: #246182;
+  --accent: #009fe3;
+  --accent-bright: #5ce1ff;
+  --accent-deep: #006da8;
+  --border: rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 10px 30px rgba(0, 102, 153, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --radius: 18px;
 }
 
 * {
@@ -16,11 +21,21 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top right, #2b1834 0%, var(--bg) 55%);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--text);
   line-height: 1.6;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 86% 12%, rgba(186, 245, 255, 0.9) 0%, rgba(186, 245, 255, 0) 28%),
+    radial-gradient(circle at 75% 78%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 22%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
 }
+
+/* Subtle floating Frutiger Aero bubbles */
 
 .container {
   width: min(1060px, 92%);
@@ -28,8 +43,11 @@ body {
 }
 
 .site-header {
-  padding: 2.5rem 0 1.5rem;
-  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 0 1.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(210, 245, 255, 0.18) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .header-inner {
@@ -42,23 +60,26 @@ body {
 
 .badge {
   display: inline-block;
-  background: rgba(224, 122, 165, 0.18);
-  color: var(--accent-strong);
-  border: 1px solid rgba(224, 122, 165, 0.4);
-  padding: 0.25rem 0.75rem;
+  background: linear-gradient(180deg, #b8f2ff 0%, #5fd3ff 52%, #20aee8 100%);
+  color: #06344d;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 0.28rem 0.9rem;
   border-radius: 999px;
   font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 0.6rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  box-shadow: 0 4px 12px rgba(0, 136, 204, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 h1, h2, h3 {
   margin: 0 0 0.4rem;
   line-height: 1.25;
+  color: #08324a;
 }
 
 h1 {
-  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
 }
 
 .subtitle,
@@ -69,40 +90,67 @@ h1 {
   margin: 0;
 }
 
-.currency-box {
+/* Glossy glass containers */
+.currency-box,
+.panel,
+.modal-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 0.9rem 1.1rem;
   border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.currency-box {
+  padding: 0.95rem 1.15rem;
 }
 
 .currency-label {
   display: block;
   font-size: 0.8rem;
-  color: var(--muted);
-  margin-bottom: 0.4rem;
-}
-
-.currency-btn {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  cursor: pointer;
   font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
 }
 
-.currency-btn.active {
-  background: var(--accent);
-  color: #160912;
-  border-color: var(--accent);
+/* Glossy aqua Frutiger Aero buttons */
+.currency-btn,
+.filter-btn,
+.read-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(212, 244, 255, 0.92) 52%, rgba(168, 228, 250, 0.92) 100%);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 3px 8px rgba(0, 108, 163, 0.16), inset 0 1px 0 #ffffff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.currency-btn:hover,
+.filter-btn:hover,
+.read-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 5px 14px rgba(0, 130, 196, 0.24), inset 0 1px 0 #ffffff;
+}
+
+.currency-btn.active,
+.filter-btn.active {
+  background: linear-gradient(180deg, #7be6ff 0%, #24b8f0 52%, #0082c8 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 58, 92, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 130, 200, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .currency-note {
   font-size: 0.78rem;
   margin-top: 0.45rem;
-  max-width: 240px;
+  max-width: 245px;
 }
 
 .main-content {
@@ -112,14 +160,13 @@ h1 {
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1.6rem;
 }
 
 .section-head {
   margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
 }
 
 .cards-grid,
@@ -134,28 +181,49 @@ h1 {
 .card,
 .addon-item,
 .sample-card,
-.tos-card {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.1rem;
+.tos-card,
+.contact-box {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(226, 248, 255, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 15px;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.65rem;
+  box-shadow: 0 6px 16px rgba(0, 108, 163, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover,
+.sample-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 120, 180, 0.18), inset 0 1px 0 #ffffff;
 }
 
 .price-tag {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--accent-strong);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-deep);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .word-range,
 .mod-badge,
 .sample-tag {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--muted);
+}
+
+.mod-badge {
+  font-weight: 700;
+  color: #006da8;
+  background: rgba(156, 224, 250, 0.4);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  display: inline-block;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .estimator-layout {
@@ -172,14 +240,16 @@ h1 {
 }
 
 .checkbox-group {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
 }
 
 .checkbox-group legend {
-  padding: 0 0.4rem;
-  color: var(--muted);
+  padding: 0 0.45rem;
+  color: var(--text);
+  font-weight: 700;
   font-size: 0.9rem;
 }
 
@@ -187,15 +257,22 @@ h1 {
   display: grid;
   gap: 0.35rem;
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .field input {
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55rem 0.7rem;
+  border: 1px solid #9bd8f0;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
   font-size: 1rem;
+  box-shadow: inset 0 2px 4px rgba(0, 108, 163, 0.08);
+}
+
+.field input:focus {
+  outline: 2px solid var(--accent-bright);
+  border-color: var(--accent);
 }
 
 .check-item {
@@ -207,31 +284,33 @@ h1 {
 }
 
 .estimator-result {
-  background: var(--surface-2);
-  border: 1px solid rgba(224, 122, 165, 0.35);
-  border-radius: 12px;
-  padding: 1.25rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(196, 240, 255, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.3rem;
   display: grid;
   gap: 0.7rem;
+  box-shadow: 0 8px 20px rgba(0, 112, 168, 0.14), inset 0 1px 0 #ffffff;
 }
 
 .result-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(0, 119, 179, 0.15);
   padding-bottom: 0.5rem;
 }
 
 .total-row {
   border-bottom: none;
-  font-size: 1.2rem;
-  color: var(--accent-strong);
+  font-size: 1.25rem;
+  color: var(--accent-deep);
 }
 
 .result-split {
   margin: 0;
   font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -239,33 +318,11 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.1rem;
-}
-
-.filter-btn,
-.read-btn {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.45rem 0.85rem;
-  cursor: pointer;
-  font-size: 0.88rem;
-}
-
-.filter-btn.active,
-.read-btn:hover {
-  background: var(--accent);
-  color: #160912;
-  border-color: var(--accent);
+  margin-bottom: 1.15rem;
 }
 
 .contact-box {
   margin-top: 1.2rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem 1.2rem;
 }
 
 .modal {
@@ -284,16 +341,15 @@ h1 {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 5, 11, 0.78);
+  background: rgba(9, 54, 82, 0.45);
+  backdrop-filter: blur(4px);
 }
 
 .modal-card {
   position: relative;
   z-index: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 247, 255, 0.94) 100%);
+  padding: 1.6rem;
   width: min(640px, 100%);
   max-height: 85vh;
   overflow-y: auto;
@@ -301,12 +357,12 @@ h1 {
 
 .modal-close {
   position: absolute;
-  top: 0.8rem;
+  top: 0.75rem;
   right: 0.9rem;
   background: transparent;
   color: var(--muted);
   border: none;
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   cursor: pointer;
 }
 
@@ -316,9 +372,67 @@ h1 {
 }
 
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.25);
   padding: 1.4rem 0;
   text-align: center;
-  color: var(--muted);
+  color: #0b3954;
   font-size: 0.88rem;
+  font-weight: 600;
+}
+.aero-bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-header,
+.main-content,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -140px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.35) 26%, rgba(156, 224, 250, 0.16) 68%, rgba(0, 159, 227, 0.24) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.85),
+    0 6px 18px rgba(0, 119, 179, 0.14);
+  animation: aero-rise linear infinite;
+  will-change: transform;
+}
+
+.b1 { left: 6%;  width: 34px;  height: 34px;  animation-duration: 18s; animation-delay: -2s;  opacity: 0.72; }
+.b2 { left: 17%; width: 78px;  height: 78px;  animation-duration: 26s; animation-delay: -11s; opacity: 0.55; }
+.b3 { left: 31%; width: 22px;  height: 22px;  animation-duration: 15s; animation-delay: -6s;  opacity: 0.8;  }
+.b4 { left: 46%; width: 108px; height: 108px; animation-duration: 32s; animation-delay: -19s; opacity: 0.42; }
+.b5 { left: 61%; width: 46px;  height: 46px;  animation-duration: 21s; animation-delay: -8s;  opacity: 0.65; }
+.b6 { left: 74%; width: 28px;  height: 28px;  animation-duration: 17s; animation-delay: -14s; opacity: 0.75; }
+.b7 { left: 85%; width: 92px;  height: 92px;  animation-duration: 29s; animation-delay: -4s;  opacity: 0.48; }
+.b8 { left: 93%; width: 54px;  height: 54px;  animation-duration: 23s; animation-delay: -16s; opacity: 0.6;  }
+
+@keyframes aero-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.94);
+  }
+  50% {
+    transform: translate3d(18px, -58vh, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-14px, -122vh, 0) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+    bottom: 12%;
+  }
 }
